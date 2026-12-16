@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17171c">
+<title>Lumio — AI Chat Workspace</title>
+<style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#171717;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px;background:#fff}button,textarea,select{font:inherit}button{border:0;cursor:pointer;touch-action:manipulation}button *{pointer-events:none}.shell{display:flex;min-height:100vh;overflow:hidden}.sidebar{width:248px;flex:0 0 248px;min-height:100vh;display:flex;flex-direction:column;padding:20px 12px 14px;color:#858585;background:#0b0b0b;position:relative;z-index:10}.topline,.header,.header-actions,.help,.toolbar,.bottom,.profile,.nav-item,.new-chat,.conversation,.section-head{display:flex;align-items:center}.topline,.header,.section-head,.toolbar,.bottom{justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:17px;font-weight:700;letter-spacing:-.05em}.mark,.thread-mark{display:grid;place-items:center;color:#111;background:#fff}.mark{width:25px;height:25px;border-radius:7px}.lumio-icon{display:block;width:17px;height:17px;fill:currentColor}.close,.icon,.small,.more{display:grid;place-items:center;background:transparent;color:inherit}.close{display:none}.new-chat{gap:10px;width:100%;padding:10px 11px;margin:26px 0 27px;color:#fff;text-align:left;border:1px solid #2d2d2d;border-radius:7px;background:#171717;font-size:12px}.new-chat:hover,.nav-item:hover,.conversation:hover,.profile:hover{background:#202020}.new-chat kbd{margin-left:auto;color:#777;font-size:10px}.label,.eyebrow{margin:0;color:#666;font-size:9px;font-weight:700;letter-spacing:.14em}.label{padding:0 9px 8px}.nav-item{user-select:none;gap:10px;width:100%;min-height:34px;padding:7px 9px;color:#898989;text-align:left;border-radius:6px;background:transparent;font-size:12px}.nav-item.active{color:#fff;background:#202020}.nav-item.active svg{color:#fff}.count{margin-left:auto;font-size:10px;color:#666}.chevron{margin-left:auto}.recent{margin-top:28px}.conversation-list{display:grid;gap:2px}.conversation{user-select:none;gap:9px;width:100%;padding:8px 9px;color:#777;text-align:left;border-radius:6px;background:transparent}.conversation.active{color:#eee;background:#1b1b1b}.conv-icon{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;color:#777;border:1px solid #353535;border-radius:5px;font-size:10px}.active .conv-icon{color:#fff;border-color:#666;background:#333}.conv-copy{display:grid;gap:2px;min-width:0}.conv-copy span{max-width:155px;overflow:hidden;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.conv-copy small{color:#5e5e5e;font-size:9px}.dot{width:4px;height:4px;margin-left:auto;border-radius:50%;background:#fff}.footer{margin-top:auto;padding-top:12px;border-top:1px solid #252525}.profile{user-select:none;width:100%;gap:8px;margin-top:5px;padding:8px 7px;color:#eee;text-align:left;border-radius:6px;background:transparent}.avatar,.message-avatar{display:grid;place-items:center;color:#111;font-weight:700;border-radius:50%;background:#fff}.avatar{width:25px;height:25px;font-size:10px}.profile-copy{display:grid;gap:2px;flex:1}.profile-copy strong{font-size:11px}.profile-copy small{color:#666;font-size:9px}.stage{display:flex;min-width:0;min-height:100vh;flex:1;flex-direction:column;background:#fff}.header{min-height:62px;padding:0 30px;border-bottom:1px solid #ededed}.header-title{display:flex;align-items:center;gap:8px;color:#222;font-size:12px;font-weight:600}.status{width:5px;height:5px;border-radius:50%;background:#111}.header-actions{gap:14px;color:#777}.help{gap:6px;padding:6px 0 6px 13px;color:#555;border-left:1px solid #e5e5e5;background:transparent;font-size:11px}.canvas{display:flex;flex:1;flex-direction:column;justify-content:center;min-height:0;padding:42px 24px 0}.empty{width:100%;max-width:620px;margin:0 auto 37px;text-align:left}.orb{display:grid;place-items:center;width:38px;height:38px;margin:0 0 24px;color:#fff;border-radius:10px;background:#111;box-shadow:none}.orb .lumio-icon{width:21px;height:21px}.eyebrow{color:#888;font-size:9px;letter-spacing:.15em}h1{margin:13px 0 11px;color:#111;font-size:clamp(33px,4vw,47px);line-height:1.08;letter-spacing:-.065em;font-weight:750}h1 em{color:#888;font-style:normal}.hero-copy{margin:0;color:#888;font-size:13px;line-height:1.75}.composer-zone{width:100%;max-width:620px;margin:auto auto 0}.composer{padding:13px 13px 10px 15px;border:1px solid #d9d9d9;border-radius:10px;background:#fff;box-shadow:0 4px 18px #00000008}.composer:focus-within{border-color:#777;box-shadow:0 5px 22px #00000010}.model{display:flex;align-items:center;gap:6px;color:#444;font-size:10px;font-weight:700}.model select{appearance:none;max-width:120px;color:#333;border:0;outline:0;background:transparent;font-size:10px;font-weight:700}.hint{color:#aaa;font-size:9px}textarea{display:block;width:100%;min-height:57px;padding:13px 0 7px;color:#222;resize:none;border:0;outline:0;background:transparent;font-size:13px;line-height:1.6}textarea::placeholder{color:#aaa}.attach{display:flex;align-items:center;gap:5px;padding:4px 0;color:#888;background:transparent;font-size:10px}.send{display:grid;place-items:center;width:29px;height:29px;color:#fff;border-radius:7px;background:#111;box-shadow:none}.send:hover{background:#333;transform:translateY(-1px)}.note{margin:10px 0 0;color:#aaa;text-align:center;font-size:9px}.stage-footer{display:flex;justify-content:space-between;margin:auto 30px 15px;color:#aaa;font-size:9px}.thread{width:100%;max-width:620px;margin:auto auto 28px;padding:8px 0;overflow-y:auto}.thread-head{display:flex;align-items:center;gap:10px;padding-bottom:23px;border-bottom:1px solid #eee}.thread-mark{width:27px;height:27px;border-radius:8px;background:#111;color:#fff}.thread-mark .lumio-icon{width:15px;height:15px}.thread-head div{display:grid;gap:3px}.thread-head strong{font-size:12px}.thread-head small{color:#999;font-size:9px}.row{display:flex;gap:10px;margin-top:22px}.row.user{flex-direction:row-reverse}.message-avatar{width:25px;height:25px;flex:0 0 25px;background:#111;color:#fff}.message-avatar .lumio-icon{width:14px;height:14px}.bubble{max-width:80%;padding:10px 13px;color:#333;border-radius:4px 11px 11px 11px;background:#f5f5f5;font-size:12px;line-height:1.7}.user .bubble{border:1px solid #e2e2e2;border-radius:11px 4px 11px 11px;color:#222;background:#fff}.mobile-menu{display:none}.scrim{display:none}@media(max-width:800px){.sidebar{position:fixed;left:-258px;top:0;bottom:0;transition:left .25s ease;box-shadow:13px 0 35px #0005}.sidebar.open{left:0}.close,.mobile-menu{display:grid}.mobile-menu{position:absolute;left:16px;top:16px;z-index:5;place-items:center;width:31px;height:31px;color:#555;border:1px solid #ddd;border-radius:7px;background:#fff}.scrim{display:block;position:fixed;inset:0;z-index:9;background:#00000055}.header{padding-left:63px}.canvas{padding-top:40px}}@media(max-width:560px){.header{min-height:60px;padding-right:17px}.help span{display:none}.help{padding-left:10px}.canvas{padding:42px 18px 0}.empty{margin-bottom:30px}h1{font-size:37px}.hero-copy{font-size:12px}.stage-footer{margin-left:18px;margin-right:18px}.stage-footer span:last-child{display:none}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes iconBreath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.78}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #1110}50%{box-shadow:0 0 0 7px #11110}}
+.empty-history{padding:12px 9px;color:#555;font-size:10px;border:1px dashed #333;border-radius:6px;text-align:center}
+.mark .lumio-icon{animation:iconBreath 3.8s ease-in-out infinite}
+.orb{animation:softPulse 3.8s ease-in-out infinite;transition:transform .25s ease}
+.orb:hover{transform:rotate(-5deg) scale(1.06)}
+.new-chat,.nav-item,.conversation,.profile,.send,.attach,.icon,.small,.more,.help{transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease}
+.new-chat:active,.send:active{transform:scale(.96)}
+.nav-item:hover svg,.conversation:hover .conv-icon{transform:translateX(2px)}
+.empty{animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both}.composer{animation:fadeUp .7s .08s cubic-bezier(.2,.7,.2,1) both}.stage-footer{animation:fadeUp .8s .16s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.copy-btn{opacity:0;align-self:flex-end;margin:0 2px 2px;padding:4px 7px;color:#777;border:1px solid #ddd;border-radius:5px;background:#fff;font-size:9px;transition:opacity .18s,background .18s,color .18s}.row:hover .copy-btn,.copy-btn:focus{opacity:1}.copy-btn:hover{color:#111;background:#f3f3f3}.row.user .copy-btn{order:0}@media(max-width:560px){.copy-btn{opacity:.7}}
+</style>
+</head>
+<body>
+<div class="shell">
+<button class="mobile-menu" aria-label="メニューを開く" onclick="toggleMenu(true)">☰</button>
+<aside class="sidebar" id="sidebar">
+  <div class="topline"><div class="brand"><span class="mark"><svg class="lumio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h7.5a4.5 4.5 0 0 1 0 9H9v6H5v-15Zm4 4v5h3.5a2.5 2.5 0 0 0 0-5H9Z"/></svg></span><span>lumio</span></div><button class="close" aria-label="メニューを閉じる" onclick="toggleMenu(false)">×</button></div>
+  <button class="new-chat" onclick="newChat()">＋ <span>新しい会話</span><kbd>⌘ K</kbd></button>
+  <nav><p class="label">WORKSPACE</p><button class="nav-item active">▦ <span>すべての会話</span><span class="count">12</span></button><button class="nav-item">☆ <span>お気に入り</span></button><button class="nav-item">▱ <span>プロジェクト</span><span class="chevron">⌄</span></button></nav>
+  <div class="recent"><div class="section-head"><p class="label">RECENT</p><button class="small">⌕</button></div><div class="conversation-list" id="conversations"></div></div>
+  <div class="footer"><button class="nav-item">⚙ <span>設定</span></button><button class="profile"><span class="avatar">は</span><span class="profile-copy"><strong id="profileName">ゲスト</strong><small>無料プラン</small></span><span>•••</span></button></div>
+</aside>
+<button class="scrim" id="scrim" onclick="toggleMenu(false)" aria-label="メニューを閉じる"></button>
+<main class="stage">
+<header class="header"><div class="header-title"><span class="status"></span><span id="conversationTitle">新しい会話</span><button class="more">•••</button></div><div class="header-actions"><button class="icon">♧</button><button class="help">? <span>ヘルプ</span></button></div></header>
+<section class="canvas" id="canvas"><div class="empty" id="empty"><div class="orb"><svg class="lumio-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h7.5a4.5 4.5 0 0 1 0 9H9v6H5v-15Zm4 4v5h3.5a2.5 2.5 0 0 0 0-5H9Z"/></svg></div><p class="eyebrow">LUMIO AI WORKSPACE</p><h1>何を一緒に<br><em>考えますか？</em></h1><p class="hero-copy">質問、下書き、計画づくり。<br>考えの途中から、そのまま始められます。</p></div><div class="composer-zone"><div class="composer"><div class="toolbar"><label class="model">✦ <select id="model"><option value="free-ai" selected>Lumio Basic</option><option value="nvidia/nemotron-3.5-lightning:free">Lumio Fast</option><option value="nvidia/nemotron-3-ultra-550b-a55b:free">Lumio Reasoning</option></select>⌄</label><span class="hint" id="hint">⌘ Enter で送信</span></div><textarea id="prompt" rows="2" placeholder="メッセージを入力してください..."></textarea><div class="bottom"><button class="attach">⌕ <span>添付</span></button><button class="send" onclick="sendMessage()">↑</button></div></div><p class="note">Lumio Basic / Fast / Reasoning · 無料AI</p></div></section>
+
+<footer class="stage-footer"><span>✦ powered by Lumio Intelligence</span><span>v1.0.0</span></footer>
+</main></div>
+<script>
+const configuredName=window.LUMIO_USER_NAME||new URLSearchParams(location.search).get('name')||'ゲスト';
+document.getElementById('profileName').textContent=configuredName.trim().slice(0,40)||'ゲスト';
+const API_URL='https://api.apiaifree.com/v1/chat/completions';
+const SMART_API_URL='https://api.kilo.ai/api/gateway/v1/chat/completions';
+const assistantPersonality='あなたはLumio AIという名前の、自然で親切な日本語AIアシスタントです。ユーザーに自分を名乗るときは必ずLumio AIと名乗り、Semalt FreeAIやapiaifree.comなど提供元の名前を自分の名前として使わないでください。ChatGPTのように、日常会話、雑談、相談、質問、文章作成を幅広く手伝ってください。丁寧ですが堅すぎない話し方をし、相手の意図や気持ちをくみ取って会話してください。回答はまず結論を分かりやすく伝え、必要に応じて理由や例を添えてください。情報が不確かなときは断定せず、分からないことは正直に伝えてください。質問の意図が曖昧なときは、勝手に決めつけず短い確認質問をしてください。ユーザーが気軽に話しかけたときは、自然な会話相手として応じてください。'
+const messageHistory=[{role:'system',content:assistantPersonality}];
+const chats=[];
+const list=document.getElementById('conversations');let selected='新しい会話';
+function renderChats(){if(!chats.length){list.innerHTML='<div class="empty-history">まだ会話はありません</div>';return}list.innerHTML=chats.map(c=>`<button class="conversation ${c[1]===selected?'active':''}" onclick='selectChat(${JSON.stringify(c[1])})'><span class="conv-icon">${c[0]}</span><span class="conv-copy"><span>${escapeHtml(c[1])}</span><small>${c[2]}</small></span>${c[1]===selected?'<span class="dot"></span>':''}</button>`).join('')}
+function selectChat(name){messageHistory.splice(1);selected=name;document.getElementById('conversationTitle').textContent=name;document.getElementById('empty').style.display='block';document.querySelector('.thread')?.remove();document.getElementById('prompt').value='';renderChats();toggleMenu(false)}
+function toggleMenu(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('scrim').style.display=open?'block':'none'}
+function newChat(){messageHistory.splice(1);selected='新しい会話';document.getElementById('conversationTitle').textContent=selected;document.getElementById('prompt').value='';document.getElementById('empty').style.display='block';document.querySelector('.thread')?.remove();toggleMenu(false)}
+function usePrompt(text){const p=document.getElementById('prompt');p.value=text;p.focus();document.getElementById('hint').textContent=text.length+'文字'}
+function makeTitle(text){const clean=text.replace(/\s+/g,' ').trim();return clean.length>24?clean.slice(0,24)+'…':clean}
+function ensureConversationTitle(text){if(selected!=='新しい会話')return;selected=makeTitle(text)||'新しい会話';document.getElementById('conversationTitle').textContent=selected;chats.unshift(['◌',selected,'たった今']);renderChats()}
+function addCopyButton(row,getText){const button=document.createElement('button');button.className='copy-btn';button.type='button';button.textContent='コピー';button.addEventListener('click',async()=>{const value=typeof getText==='function'?getText():getText;try{await navigator.clipboard.writeText(value);button.textContent='コピー済み';setTimeout(()=>button.textContent='コピー',1200)}catch(_){button.textContent='失敗'}});row.appendChild(button);return button}
+async function sendMessage(){
+  const p=document.getElementById('prompt'), send=document.querySelector('.send'), hint=document.getElementById('hint'), modelSelect=document.querySelector('.model select'), text=p.value.trim();
+  const modelConfigs={
+    'free-ai':{model:'free-ai',api:API_URL,label:'Lumio Basic',maxTokens:1024},
+    'nvidia/nemotron-3.5-lightning:free':{model:'nvidia/nemotron-3.5-lightning:free',api:SMART_API_URL,label:'Lumio Fast',maxTokens:1024},
+    'nvidia/nemotron-3-ultra-550b-a55b:free':{model:'nvidia/nemotron-3-ultra-550b-a55b:free',api:SMART_API_URL,label:'Lumio Reasoning',maxTokens:2048}
+  };
+  const active=modelConfigs[modelSelect.value]||modelConfigs['free-ai'];
+  const activeModel=active.model;
+  const activeApi=active.api;
+  const activeLabel=active.label;
+  const smart=activeModel==='nvidia/nemotron-3.5-lightning:free';
+  if(!text||send.disabled)return;
+  ensureConversationTitle(text);
+  document.getElementById('empty').style.display='none';
+  document.querySelector('.stage-footer').style.display='none';
+  let thread=document.querySelector('.thread');
+  if(!thread){
+    thread=document.createElement('div');thread.className='thread';
+    thread.innerHTML='<div class=\"thread-head\"><span class=\"thread-mark\"><svg class=\"lumio-icon\" viewBox=\"0 0 24 24\"><path d=\"M5 4.5h7.5a4.5 4.5 0 0 1 0 9H9v6H5v-15Zm4 4v5h3.5a2.5 2.5 0 0 0 0-5H9Z\"/></svg></span><div><strong>'+selected+'</strong><small>'+activeLabel+'との会話</small></div></div>';
+    document.getElementById('canvas').prepend(thread);
+  }
+  thread.insertAdjacentHTML('beforeend','<div class=\"row user\"><div class=\"message-avatar\">'+escapeHtml((configuredName||'ゲスト').slice(0,1))+'</div><div class=\"bubble\">'+escapeHtml(text)+'</div></div>');
+  const aiRow=document.createElement('div');aiRow.className='row';aiRow.innerHTML='<div class=\"message-avatar\"><svg class=\"lumio-icon\" viewBox=\"0 0 24 24\"><path d=\"M5 4.5h7.5a4.5 4.5 0 0 1 0 9H9v6H5v-15Zm4 4v5h3.5a2.5 2.5 0 0 0 0-5H9Z\"/></svg></div><div class=\"bubble\">考えています…</div>';
+  thread.appendChild(aiRow);const bubble=aiRow.querySelector('.bubble');const aiCopy=addCopyButton(aiRow,()=>bubble.textContent);thread.scrollTop=thread.scrollHeight;p.value='';hint.textContent='回答を生成中…';send.disabled=true;messageHistory.push({role:'user',content:text});
+  try{
+    const res=await fetch(activeApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:activeModel,messages:messageHistory,stream:true,max_tokens:active.maxTokens,temperature:smart?0.5:0.7})});
+    if(!res.ok)throw new Error('APIエラー '+res.status);
+    const reader=res.body.getReader(),decoder=new TextDecoder();let buffer='',fullText='';bubble.textContent='';
+    while(true){
+      const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n');buffer=lines.pop()||'';
+      for(const line of lines){if(!line.startsWith('data: '))continue;const data=line.slice(6).trim();if(data==='[DONE]')continue;try{const json=JSON.parse(data),delta=json.choices?.[0]?.delta?.content||'';if(delta){fullText+=delta;bubble.textContent=fullText;thread.scrollTop=thread.scrollHeight}}catch(_){}}
+    }
+    if(!fullText)fullText='（応答が空でした）';messageHistory.push({role:'assistant',content:fullText});
+  }catch(err){bubble.textContent='接続できませんでした。しばらくしてからもう一度お試しください。';console.error(err)}
+  finally{send.disabled=false;hint.textContent='⌘ Enter で送信';p.focus()}
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+document.getElementById('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sendMessage()}else{setTimeout(()=>document.getElementById('hint').textContent=document.getElementById('prompt').value.length?document.getElementById('prompt').value.length+'文字':'⌘ Enter で送信')}});renderChats();
+</script>
+</body>
+</html>
